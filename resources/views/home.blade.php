@@ -38,7 +38,7 @@
 
         <div class="max-w-2xl mx-auto mb-10">
             <div class="bg-slate-950/40 border border-slate-900 rounded-xl p-4">
-                <p class="text-[10px] uppercase tracking-widest text-slate-500 font-semibold mb-3 text-center">👨‍💈 BARBER YANG BERTUGAS HARI INI</p>
+                <p class="text-[10px] uppercase tracking-widest text-slate-500 font-semibold mb-3 text-center"> BARBER YANG BERTUGAS HARI INI</p>
                 
                 @if($barbers_aktif->isEmpty())
                     <p class="text-slate-600 text-xs text-center py-2 italic">Belum ada barber yang aktif hari ini.</p>
@@ -81,7 +81,7 @@
                         <p class="text-xs text-slate-400 leading-relaxed">Potongan rambut presisi yang disesuaikan dengan bentuk wajah dan gaya hidup Anda.</p>
                     </div>
                     <div class="flex justify-between items-center border-t border-slate-900/80 pt-4 mt-6 text-[11px]">
-                        <div><span class="text-slate-500 uppercase block">DURASI</span><span class="text-slate-300 font-medium">45 Menit</span></div>
+                        <div><span class="text-slate-500 uppercase block">DURASI</span><span class="text-slate-300 font-medium">20 Menit</span></div>
                         <span class="text-white font-semibold">IDR 30K</span>
                     </div>
                 </div>
@@ -93,7 +93,7 @@
                         <p class="text-xs text-slate-400 leading-relaxed">Pembentukan janggut yang rapi dengan teknik gradasi dan handuk hangat premium.</p>
                     </div>
                     <div class="flex justify-between items-center border-t border-slate-900/80 pt-4 mt-6 text-[11px]">
-                        <div><span class="text-slate-500 uppercase block">DURASI</span><span class="text-slate-300 font-medium">30 Menit</span></div>
+                        <div><span class="text-slate-500 uppercase block">DURASI</span><span class="text-slate-300 font-medium">10 Menit</span></div>
                         <span class="text-white font-semibold">IDR 20K</span>
                     </div>
                 </div>
@@ -102,11 +102,11 @@
                     <div>
                         <span class="text-xl text-indigo-400 block mb-4">🧖‍♂️</span>
                         <h4 class="text-white font-medium mb-2">Luxury Shave</h4>
-                        <p class="text-xs text-slate-400 leading-relaxed">Pengalaman mencukur tradisional lengkap dengan handuk uap dan pijatan wajah.</p>
+                        <p class="text-xs text-slate-400 leading-relaxed">Pengalaman mencukur lengkap dengan handuk uap, pijatan wajah dan pijatan kepala.</p>
                     </div>
                     <div class="flex justify-between items-center border-t border-slate-900/80 pt-4 mt-6 text-[11px]">
-                        <div><span class="text-slate-500 uppercase block">DURASI</span><span class="text-slate-300 font-medium">60 Menit</span></div>
-                        <span class="text-white font-semibold">IDR 50K</span>
+                        <div><span class="text-slate-500 uppercase block">DURASI</span><span class="text-slate-300 font-medium">25 Menit</span></div>
+                        <span class="text-white font-semibold">IDR 40K</span>
                     </div>
                 </div>
             </div>

@@ -16,7 +16,10 @@ class AdminController extends Controller
     public function dashboard()
     {
         $total_antrean   = Antrean::whereDate('created_at', today())->count();
-        $sedang_dilayani = Antrean::where('status', 'sedang dilayani')->first();
+        $sedang_dilayani = Antrean::with('layanan')
+            ->whereIn('status', ['sedang_dilayani', 'finishing'])
+            ->orderBy('nomor_antrean')
+            ->get();
         $menunggu        = Antrean::where('status', 'menunggu')->count();
         $selesai         = Antrean::where('status', 'selesai')->count();
         $barbers         = Barber::all();

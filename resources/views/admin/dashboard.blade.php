@@ -4,7 +4,7 @@
 
 @section('content')
 <div class="max-w-5xl mx-auto space-y-10">
-    
+
     <div>
         <h1 class="font-serif text-2xl sm:text-3xl text-white tracking-wide">Ringkasan Operasional</h1>
         <p class="text-xs text-slate-500 mt-1">Metrik performa data antrean langsung hari ini.</p>
@@ -21,9 +21,7 @@
         </div>
         <div class="bg-gradient-to-b from-slate-900/60 to-slate-950/60 border border-slate-800/60 rounded-xl p-5 shadow-xl">
             <p class="text-indigo-400 text-[10px] uppercase tracking-wider font-semibold">Sedang Dilayani</p>
-            <p class="text-4xl font-light text-indigo-300 mt-1 font-serif">
-                {{ $sedang_dilayani ? 'A-'.str_pad($sedang_dilayani->nomor_antrean, 2, '0', STR_PAD_LEFT) : '--' }}
-            </p>
+            <p class="text-4xl font-light text-indigo-300 mt-1 font-serif">{{ $sedang_dilayani->count() }}</p>
         </div>
         <div class="bg-gradient-to-b from-slate-900/60 to-slate-950/60 border border-slate-800/60 rounded-xl p-5 shadow-xl">
             <p class="text-emerald-500 text-[10px] uppercase tracking-wider font-semibold">Selesai</p>
@@ -32,22 +30,37 @@
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        
-        <div class="md:col-span-2 space-y-4">
-            <div class="bg-gradient-to-b from-slate-900/40 to-slate-950/40 border border-slate-900 rounded-xl p-6 flex flex-col justify-between h-full">
-                <div>
-                    <span class="text-[10px] tracking-widest font-bold text-slate-500 block mb-2 uppercase">Sedang Berlangsung</span>
-                    @if($sedang_dilayani)
-                        <h2 class="font-serif text-3xl text-white font-light my-2">
-                            A-{{ str_pad($sedang_dilayani->nomor_antrean, 2, '0', STR_PAD_LEFT) }}
-                        </h2>
-                        <p class="text-sm font-medium text-slate-300">{{ $sedang_dilayani->nama_pelanggan }}</p>
-                        <p class="text-xs text-slate-500 mt-1">{{ $sedang_dilayani->layanan->nama_layanan }}</p>
-                    @else
-                        <p class="text-slate-600 text-xs py-4 italic">Saat ini tidak ada nomor antrean yang aktif dilayani.</p>
-                    @endif
-                </div>
-                <div class="mt-8 pt-4 border-t border-slate-900/60 flex justify-between items-center">
+
+        <div class="md:col-span-2">
+            <div class="bg-gradient-to-b from-slate-900/40 to-slate-950/40 border border-slate-900 rounded-xl p-6">
+                <span class="text-[10px] tracking-widest font-bold text-slate-500 block mb-4 uppercase">Sedang Berlangsung</span>
+
+                @if($sedang_dilayani->isEmpty())
+                    <p class="text-slate-600 text-xs py-6 italic">Saat ini tidak ada nomor antrean yang aktif dilayani.</p>
+                @else
+                    <div class="space-y-3">
+                        @foreach($sedang_dilayani as $item)
+                        <div class="bg-[#070d18] border border-slate-900 rounded-lg p-4 flex items-center justify-between gap-4">
+                            <div class="flex items-center gap-4">
+                                <span class="font-serif text-xl text-indigo-300">
+                                    A-{{ str_pad($item->nomor_antrean, 2, '0', STR_PAD_LEFT) }}
+                                </span>
+                                <div>
+                                    <p class="text-sm font-medium text-slate-200">{{ $item->nama_pelanggan }}</p>
+                                    <p class="text-xs text-slate-500">{{ $item->layanan->nama_layanan }}</p>
+                                </div>
+                            </div>
+                            @if($item->status === 'finishing')
+                                <span class="text-[10px] font-semibold uppercase px-2 py-1 bg-amber-950/60 border border-amber-900/50 text-amber-400 rounded-md">Finishing</span>
+                            @else
+                                <span class="text-[10px] font-semibold uppercase px-2 py-1 bg-indigo-950/60 border border-indigo-900/50 text-indigo-400 rounded-md">Melayani</span>
+                            @endif
+                        </div>
+                        @endforeach
+                    </div>
+                @endif
+
+                <div class="mt-6 pt-4 border-t border-slate-900/60 flex justify-between items-center">
                     <span class="text-[11px] text-slate-500">Gunakan menu utama untuk modifikasi status data.</span>
                     <a href="{{ route('admin.antrean.index') }}" class="text-xs font-semibold text-indigo-400 hover:text-indigo-300 transition">Kelola Antrean →</a>
                 </div>
@@ -60,15 +73,11 @@
                 @foreach($barbers as $barber)
                 <div class="bg-[#070d18] border border-slate-900 rounded-lg p-3 flex justify-between items-center">
                     <span class="text-xs font-medium text-slate-300">{{ $barber->nama }}</span>
-                    <div>
-                        @if($barber->status === 'tersedia')
-                            <span class="text-[10px] px-2 py-0.5 rounded bg-emerald-950/60 border border-emerald-900/40 text-emerald-400">Siap</span>
-                        @elseif($barber->status === 'melayani')
-                            <span class="text-[10px] px-2 py-0.5 rounded bg-indigo-950/60 border border-indigo-900/40 text-indigo-400">Kerja</span>
-                        @else
-                            <span class="text-[10px] px-2 py-0.5 rounded bg-amber-950/60 border border-amber-900/40 text-amber-400">Rehat</span>
-                        @endif
-                    </div>
+                    @if($barber->aktif)
+                        <span class="text-[10px] px-2 py-0.5 rounded bg-emerald-950/60 border border-emerald-900/40 text-emerald-400">● Aktif</span>
+                    @else
+                        <span class="text-[10px] px-2 py-0.5 rounded bg-slate-950 border border-slate-800 text-slate-500">○ Nonaktif</span>
+                    @endif
                 </div>
                 @endforeach
             </div>

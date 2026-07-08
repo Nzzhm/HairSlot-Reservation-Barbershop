@@ -15,7 +15,7 @@
         <form method="POST" action="{{ route('admin.layanan.store') }}" class="grid grid-cols-1 sm:grid-cols-4 gap-3 text-xs">
             @csrf
             <div class="sm:col-span-2">
-                <input type="text" name="nama_layanan" placeholder="Nama Layanan (Contoh: Hair Tattoo)"
+                <input type="text" name="nama_layanan" placeholder="Nama Layanan (Contoh: Cut Long Trim)"
                     class="w-full bg-[#070d18] border border-slate-800 rounded-lg px-3 py-2 text-slate-300 focus:outline-none focus:ring-1 focus:ring-slate-700 focus:border-slate-600 placeholder:text-slate-600 transition" required>
             </div>
             <div>
